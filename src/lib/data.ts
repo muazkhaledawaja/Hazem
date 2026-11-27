@@ -4,6 +4,7 @@ import type {
   ContactContent,
   CvRow,
   ExperienceRow,
+  Post,
   Project,
   SkillGroup,
   Video,
@@ -34,6 +35,26 @@ export async function getVideos(): Promise<Video[]> {
     .select("*")
     .order("sort_order", { ascending: true });
   return (data ?? []) as Video[];
+}
+
+// Admin client is not used here, so RLS hides drafts from the public site.
+export async function getPosts(): Promise<Post[]> {
+  const supabase = await createSupabaseServerClient();
+  const { data } = await supabase
+    .from("posts")
+    .select("*")
+    .order("sort_order", { ascending: true });
+  return (data ?? []) as Post[];
+}
+
+export async function getPostBySlug(slug: string): Promise<Post | null> {
+  const supabase = await createSupabaseServerClient();
+  const { data } = await supabase
+    .from("posts")
+    .select("*")
+    .eq("slug", slug)
+    .maybeSingle();
+  return (data ?? null) as Post | null;
 }
 
 export async function getSkillGroups(): Promise<SkillGroup[]> {

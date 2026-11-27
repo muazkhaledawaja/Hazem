@@ -6,6 +6,7 @@ import Experience from "@/components/Experience";
 import CvSection from "@/components/CvSection";
 import Showreel from "@/components/Showreel";
 import Work from "@/components/Work";
+import Posts from "@/components/Posts";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import {
@@ -13,13 +14,14 @@ import {
   getContact,
   getCv,
   getExperience,
+  getPosts,
   getProjects,
   getSkillGroups,
   getVideos,
 } from "@/lib/data";
 
 export default async function Home() {
-  const [projects, experience, videos, skillGroups, about, contact, cv] = await Promise.all([
+  const [projects, experience, videos, skillGroups, about, contact, cv, posts] = await Promise.all([
     getProjects(),
     getExperience(),
     getVideos(),
@@ -27,6 +29,7 @@ export default async function Home() {
     getAbout(),
     getContact(),
     getCv(),
+    getPosts(),
   ]);
 
   return (
@@ -39,6 +42,7 @@ export default async function Home() {
       <CvSection cv={cv} />
       <Showreel videos={videos} />
       <Work projects={projects} />
+      <Posts posts={posts} />
       <Contact content={contact} />
       <Footer />
     </main>

@@ -33,6 +33,23 @@ export type Video = {
   updated_at: string;
 };
 
+export type PostKind = "image" | "article" | "link" | "note";
+
+export type Post = {
+  id: string;
+  slug: string;
+  kind: PostKind;
+  title: string;
+  excerpt: string | null;
+  body: string | null;
+  image_url: string | null;
+  link_url: string | null;
+  published: boolean;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+};
+
 export type SkillTone = "pacific" | "fresh" | "frozen";
 
 export type SkillGroup = {
