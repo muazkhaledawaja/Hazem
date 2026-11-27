@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import { ease } from "@/lib/constants";
 
 interface RevealProps {
   children: React.ReactNode;
@@ -28,7 +29,7 @@ export default function Reveal({
       transition={{
         duration: 0.8,
         delay,
-        ease: [0.22, 1, 0.36, 1],
+        ease,
       }}
     >
       {children}

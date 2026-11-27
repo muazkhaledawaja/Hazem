@@ -16,7 +16,7 @@ export default function Glass({ children, className = "", glow = false }: GlassP
     <div
       className={`relative rounded-2xl overflow-hidden transition-all duration-500 ${className}`}
       style={{
-        background: hovered ? "rgba(27,73,101,0.14)" : "rgba(27,73,101,0.07)",
+        background: hovered ? P.surfaceHover : P.surface,
         border: `1px solid ${hovered ? P.borderHover : P.border}`,
       }}
       onMouseEnter={() => setHovered(true)}

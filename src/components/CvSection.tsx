@@ -35,7 +35,7 @@ export default function CvSection({ cv }: Props) {
               <div
                 className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0"
                 style={{
-                  background: `linear-gradient(135deg, ${P.pacific}18, #001f36)`,
+                  background: `linear-gradient(135deg, ${P.pacific}18, ${P.navy})`,
                   border: `1px solid ${P.pacific}25`,
                 }}
               >

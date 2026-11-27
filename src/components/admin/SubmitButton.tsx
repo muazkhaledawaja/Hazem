@@ -25,9 +25,9 @@ export default function SubmitButton({
         }
       : variant === "danger"
       ? {
-          background: "rgba(255,80,80,0.12)",
-          color: "#ffb4b4",
-          border: "1px solid rgba(255,80,80,0.25)",
+          background: `${P.danger}1f`,
+          color: P.dangerText,
+          border: `1px solid ${P.danger}40`,
         }
       : {
           background: "transparent",

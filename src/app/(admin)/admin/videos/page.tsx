@@ -46,9 +46,9 @@ export default async function VideosPage() {
                     <span
                       className="px-2 py-0.5 rounded-full text-[9px] uppercase tracking-[0.15em]"
                       style={{
-                        background: video.embed ? `${P.frozen}12` : "rgba(255,200,80,0.08)",
-                        color: video.embed ? P.frozen : "#ffd97a",
-                        border: `1px solid ${video.embed ? P.frozen : "rgba(255,200,80,0.25)"}25`,
+                        background: video.embed ? `${P.frozen}12` : `${P.warning}14`,
+                        color: video.embed ? P.frozen : P.warningText,
+                        border: `1px solid ${video.embed ? P.frozen : P.warning}40`,
                       }}
                     >
                       {video.embed ? "Live" : "Coming soon"}

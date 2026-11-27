@@ -48,7 +48,7 @@ export default function ProjectForm({ action, project, submitLabel = "Save" }: P
             className="rounded-xl overflow-hidden"
             style={{
               border: `1px solid ${P.border}`,
-              background: "rgba(27,73,101,0.15)",
+              background: P.field,
               aspectRatio: "16 / 10",
               maxWidth: 320,
             }}
@@ -72,7 +72,7 @@ export default function ProjectForm({ action, project, submitLabel = "Save" }: P
             accept="image/*"
             className="text-xs px-3 py-2 rounded-xl"
             style={{
-              background: "rgba(27,73,101,0.15)",
+              background: P.field,
               border: `1px solid ${P.border}`,
               color: P.pale,
             }}

@@ -44,7 +44,7 @@ export default function LoginForm() {
           autoComplete="email"
           className="px-4 py-3 rounded-xl text-sm outline-none"
           style={{
-            background: "rgba(27,73,101,0.15)",
+            background: P.field,
             border: `1px solid ${P.border}`,
             color: P.pale,
           }}
@@ -64,7 +64,7 @@ export default function LoginForm() {
           autoComplete="current-password"
           className="px-4 py-3 rounded-xl text-sm outline-none"
           style={{
-            background: "rgba(27,73,101,0.15)",
+            background: P.field,
             border: `1px solid ${P.border}`,
             color: P.pale,
           }}
@@ -75,9 +75,9 @@ export default function LoginForm() {
         <p
           className="text-xs px-3 py-2 rounded-lg"
           style={{
-            color: "#ffb4b4",
-            background: "rgba(255,80,80,0.08)",
-            border: "1px solid rgba(255,80,80,0.2)",
+            color: P.dangerText,
+            background: `${P.danger}14`,
+            border: `1px solid ${P.danger}33`,
           }}
         >
           {state.error}

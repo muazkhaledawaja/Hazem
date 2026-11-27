@@ -107,7 +107,7 @@ export default async function CvPage() {
               required
               className="px-4 py-3 rounded-xl text-sm outline-none file:mr-4 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-[10px] file:uppercase file:tracking-widest"
               style={{
-                background: "rgba(27,73,101,0.15)",
+                background: P.field,
                 border: `1px solid ${P.border}`,
                 color: P.text,
               }}

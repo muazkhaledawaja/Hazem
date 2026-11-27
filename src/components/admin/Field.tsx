@@ -36,7 +36,7 @@ export function Field({
         placeholder={placeholder}
         className="px-4 py-3 rounded-xl text-sm outline-none"
         style={{
-          background: "rgba(27,73,101,0.15)",
+          background: P.field,
           border: `1px solid ${P.border}`,
           color: P.pale,
         }}
@@ -78,7 +78,7 @@ export function TextField({
         rows={rows}
         className="px-4 py-3 rounded-xl text-sm outline-none resize-y"
         style={{
-          background: "rgba(27,73,101,0.15)",
+          background: P.field,
           border: `1px solid ${P.border}`,
           color: P.pale,
           fontFamily: "inherit",
@@ -123,7 +123,7 @@ export function SelectField({
         required={required}
         className="px-4 py-3 rounded-xl text-sm outline-none"
         style={{
-          background: "rgba(27,73,101,0.15)",
+          background: P.field,
           border: `1px solid ${P.border}`,
           color: P.pale,
         }}

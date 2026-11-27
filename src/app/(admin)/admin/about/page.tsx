@@ -71,7 +71,7 @@ export default async function AboutPage() {
                     placeholder="3+"
                     className="px-4 py-3 rounded-xl text-sm outline-none"
                     style={{
-                      background: "rgba(27,73,101,0.15)",
+                      background: P.field,
                       border: `1px solid ${P.border}`,
                       color: P.pale,
                     }}
@@ -82,7 +82,7 @@ export default async function AboutPage() {
                     placeholder="Projects"
                     className="px-4 py-3 rounded-xl text-sm outline-none"
                     style={{
-                      background: "rgba(27,73,101,0.15)",
+                      background: P.field,
                       border: `1px solid ${P.border}`,
                       color: P.pale,
                     }}
