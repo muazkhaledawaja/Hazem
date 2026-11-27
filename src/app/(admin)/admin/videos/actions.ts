@@ -4,14 +4,17 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { toEmbedUrl } from "@/lib/embed";
 
 function parseForm(formData: FormData) {
-  const embed = String(formData.get("embed") ?? "").trim();
+  const rawEmbed = String(formData.get("embed") ?? "").trim();
+  const embed = toEmbedUrl(rawEmbed);
+  if (rawEmbed && !embed) throw new Error("Embed must be a YouTube/Vimeo link or iframe code");
   return {
     slug: String(formData.get("slug") ?? "").trim(),
     title: String(formData.get("title") ?? "").trim(),
     description: String(formData.get("description") ?? "").trim(),
-    embed: embed === "" ? null : embed,
+    embed,
     featured: formData.get("featured") === "on",
     sort_order: Number(formData.get("sort_order") ?? 0) || 0,
   };

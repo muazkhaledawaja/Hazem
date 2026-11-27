@@ -40,7 +40,7 @@ export default function VideoForm({ action, video, submitLabel = "Save" }: Props
         label="Embed URL"
         name="embed"
         defaultValue={video?.embed ?? ""}
-        hint="YouTube or Vimeo embed URL. Leave blank for 'Coming soon'."
+        hint="YouTube/Vimeo link or full iframe embed code. Leave blank for 'Coming soon'."
       />
       <label className="flex items-center gap-3">
         <input

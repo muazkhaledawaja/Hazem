@@ -5,6 +5,7 @@ import { palette as P } from "@/lib/constants";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeader from "@/components/ui/SectionHeader";
 import type { Video } from "@/lib/supabase/types";
+import { toEmbedUrl } from "@/lib/embed";
 
 interface VideoPlaceholderProps {
   video: Video;
@@ -20,9 +21,9 @@ function VideoPlaceholder({ video, isFeatured = false, playing, onToggle }: Vide
       style={{ background: `linear-gradient(145deg, ${P.yale}30, ${P.bg})`, border: `1px solid ${P.border}` }}
       onClick={onToggle}
     >
-      {playing && video.embed ? (
+      {playing && video.embed && toEmbedUrl(video.embed) ? (
         <iframe
-          src={video.embed}
+          src={toEmbedUrl(video.embed)!}
           className="absolute inset-0 w-full h-full"
           frameBorder="0"
           allow="autoplay; fullscreen; picture-in-picture"
