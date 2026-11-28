@@ -69,7 +69,7 @@ export default async function AboutPage() {
                     name="stat_value"
                     defaultValue={stats[i]?.value ?? ""}
                     placeholder="3+"
-                    className="px-4 py-3 rounded-xl text-sm outline-none"
+                    className="cr-input focus:border-accent!"
                     style={{
                       background: P.field,
                       border: `1px solid ${P.border}`,
@@ -80,7 +80,7 @@ export default async function AboutPage() {
                     name="stat_label"
                     defaultValue={stats[i]?.label ?? ""}
                     placeholder="Projects"
-                    className="px-4 py-3 rounded-xl text-sm outline-none"
+                    className="cr-input focus:border-accent!"
                     style={{
                       background: P.field,
                       border: `1px solid ${P.border}`,

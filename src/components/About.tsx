@@ -1,120 +1,41 @@
-﻿"use client";
-
-import Image from "next/image";
-import { palette as P } from "@/lib/constants";
-import Reveal from "@/components/ui/Reveal";
+﻿import Image from "next/image";
+import SectionLabel from "@/components/ui/SectionLabel";
 import type { AboutContent } from "@/lib/supabase/types";
 
-type Props = { content: AboutContent | null };
-
-export default function About({ content }: Props) {
+export default function About({ content }: { content: AboutContent | null }) {
   if (!content) return null;
-
+  const badge = [content.badgeTop, content.badgeBottom].filter(Boolean).join(" · ");
   return (
-    <section id="about" className="relative py-20 sm:py-32 px-5 sm:px-8" style={{ background: P.deep }}>
-      <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center">
-          {/* Photo placeholder */}
-          <Reveal className="md:col-span-5">
-            <div className="relative max-w-sm mx-auto md:max-w-none">
-              <div
-                className="aspect-[4/5] rounded-3xl overflow-hidden relative"
-                style={{ background: `linear-gradient(160deg, ${P.yale}60, ${P.bg})` }}
-              >
-                <Image
-                  src="/hazem.jpg"
-                  alt="Mohamed Hazem"
-                  fill
-                  sizes="(min-width: 768px) 40vw, 90vw"
-                  className="object-cover"
-                />
-                <div
-                  className="absolute top-5 left-5 w-10 h-10 z-10"
-                  style={{ borderLeft: `1px solid ${P.pacific}40`, borderTop: `1px solid ${P.pacific}40` }}
-                />
-                <div
-                  className="absolute bottom-5 right-5 w-10 h-10 z-10"
-                  style={{ borderRight: `1px solid ${P.pacific}40`, borderBottom: `1px solid ${P.pacific}40` }}
-                />
-              </div>
-              {/* Badge */}
-              <div
-                className="absolute -bottom-3 -right-3 sm:-bottom-4 sm:-right-4 md:-right-8 px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl"
-                style={{
-                  background: "rgba(27,73,101,0.2)",
-                  border: `1px solid ${P.border}`,
-                  backdropFilter: "blur(12px)",
-                }}
-              >
-                <p className="text-[9px] sm:text-[10px] uppercase tracking-widest" style={{ color: P.pacific }}>
-                  {content.badgeTop}
-                </p>
-                <p className="text-[11px] sm:text-xs font-semibold mt-0.5" style={{ color: P.pale }}>
-                  {content.badgeBottom}
-                </p>
-              </div>
-            </div>
-          </Reveal>
-
-          {/* Text */}
-          <div className="md:col-span-7 md:pl-4 lg:pl-8">
-            <Reveal delay={0.1}>
-              <div className="flex items-center gap-3 mb-5">
-                <div className="h-px w-8" style={{ background: P.pacific }} />
-                <p className="text-[11px] uppercase tracking-[0.3em]" style={{ color: P.pacific, fontWeight: 500 }}>
-                  About
-                </p>
-              </div>
-            </Reveal>
-            <Reveal delay={0.15}>
-              <h2
-                className="font-heading"
-                style={{
-                  color: P.pale,
-                  fontSize: "clamp(1.75rem, 4vw, 3rem)",
-                  fontWeight: 700,
-                  lineHeight: 1.15,
-                  marginBottom: "1.5rem",
-                }}
-              >
-                Crafting Stories That
-                <br />
-                <span style={{ color: P.frozen }}>Move Brands</span> Forward
-              </h2>
-            </Reveal>
-            <Reveal delay={0.2}>
-              <p className="text-sm mb-4" style={{ color: P.text, lineHeight: 2, fontWeight: 300 }}>
-                {content.bioPrimary}
-              </p>
-            </Reveal>
-            <Reveal delay={0.25}>
-              <p className="text-sm mb-8" style={{ color: P.muted, lineHeight: 2, fontWeight: 300 }}>
-                {content.bioSecondary}
-              </p>
-            </Reveal>
-            <Reveal delay={0.3}>
-              <div className="flex gap-8 sm:gap-12">
-                {content.stats.map((stat) => (
-                  <div key={stat.label}>
-                    <p
-                      className="text-2xl sm:text-3xl font-heading font-bold"
-                      style={{
-                        background: `linear-gradient(135deg, ${P.pacific}, ${P.frozen})`,
-                        WebkitBackgroundClip: "text",
-                        WebkitTextFillColor: "transparent",
-                      }}
-                    >
-                      {stat.value}
-                    </p>
-                    <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.15em] mt-1" style={{ color: P.muted }}>
-                      {stat.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </Reveal>
-          </div>
+    <section
+      id="about"
+      className="flex flex-col md:flex-row gap-[clamp(32px,6vw,96px)] py-[clamp(80px,10vw,140px)] px-[clamp(20px,4vw,56px)] max-w-[1440px] mx-auto"
+    >
+      <div className="md:flex-[1_1_380px] min-w-0">
+        <SectionLabel>01 / ABOUT</SectionLabel>
+        <div className="relative aspect-[4/5] bg-card border border-line overflow-hidden max-w-md">
+          <Image src="/hazem.jpg" alt="Mohamed Hazem" fill sizes="(min-width: 768px) 35vw, 90vw" className="object-cover" />
+          <span className="absolute left-3.5 top-3 mono text-[11px] bg-bg/70 px-1.5 py-0.5">CAM A</span>
+          {badge && <span className="absolute right-3.5 bottom-3 mono text-[11px] bg-bg/70 px-1.5 py-0.5">{badge}</span>}
         </div>
+      </div>
+      <div className="md:flex-[2_1_520px] min-w-0 flex flex-col justify-center gap-8">
+        <h2 className="display m-0" style={{ fontSize: "clamp(44px, 5.5vw, 80px)" }}>
+          Crafting stories that <span className="text-accent">move brands</span> forward.
+        </h2>
+        <p className="m-0 text-[18px] leading-[1.7] text-muted max-w-[640px] whitespace-pre-line">{content.bioPrimary}</p>
+        {content.bioSecondary && (
+          <p className="m-0 text-[16px] leading-[1.7] text-muted max-w-[640px] whitespace-pre-line">{content.bioSecondary}</p>
+        )}
+        {content.stats.length > 0 && (
+          <div className="flex gap-12 flex-wrap border-t border-line pt-7">
+            {content.stats.map((s) => (
+              <div key={s.label}>
+                <div className="display text-[56px]">{s.value}</div>
+                <div className="mono text-[12px] text-subtle" style={{ letterSpacing: "0.1em" }}>{s.label}</div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

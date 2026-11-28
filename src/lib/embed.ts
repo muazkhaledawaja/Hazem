@@ -30,3 +30,9 @@ export function toEmbedUrl(input: string | null | undefined): string | null {
   }
   return url.toString();
 }
+
+// YouTube still for a video, derived from its embed URL (no thumbnail column exists).
+export function thumbnailFor(input: string | null | undefined): string | null {
+  const m = toEmbedUrl(input)?.match(/youtube(?:-nocookie)?\.com\/embed\/([\w-]{6,})/);
+  return m ? `https://img.youtube.com/vi/${m[1]}/hqdefault.jpg` : null;
+}

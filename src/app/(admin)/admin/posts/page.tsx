@@ -42,14 +42,14 @@ export default async function PostsPage() {
                   <img
                     src={post.image_url}
                     alt=""
-                    className="w-20 h-14 rounded-lg object-cover shrink-0"
+                    className="w-20 h-14 object-cover shrink-0"
                     style={{ border: `1px solid ${P.border}` }}
                   />
                 )}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">
                     <span
-                      className="px-2 py-0.5 rounded-full text-[9px] uppercase tracking-[0.15em]"
+                      className="px-2 py-0.5 text-[9px] uppercase tracking-[0.15em]"
                       style={{
                         background: `${P.pacific}12`,
                         color: P.pacific,
@@ -59,7 +59,7 @@ export default async function PostsPage() {
                       {post.kind}
                     </span>
                     <span
-                      className="px-2 py-0.5 rounded-full text-[9px] uppercase tracking-[0.15em]"
+                      className="px-2 py-0.5 text-[9px] uppercase tracking-[0.15em]"
                       style={{
                         background: post.published ? `${P.frozen}12` : `${P.warning}14`,
                         color: post.published ? P.frozen : P.warningText,
@@ -72,7 +72,7 @@ export default async function PostsPage() {
                       {post.slug} — #{post.sort_order}
                     </span>
                   </div>
-                  <h3 className="font-heading text-base" style={{ color: P.pale, fontWeight: 600 }}>
+                  <h3 className="display text-base" style={{ color: P.pale, fontWeight: 600 }}>
                     {post.title}
                   </h3>
                   {post.excerpt && (
@@ -84,7 +84,7 @@ export default async function PostsPage() {
                 <div className="flex gap-2 shrink-0">
                   <Link
                     href={`/admin/posts/${post.id}`}
-                    className="px-4 py-2.5 rounded-full text-[10px] uppercase tracking-[0.2em] font-semibold"
+                    className="px-4 py-2.5 text-[10px] uppercase tracking-[0.2em] font-semibold"
                     style={{ background: "transparent", color: P.text, border: `1px solid ${P.border}` }}
                   >
                     Edit

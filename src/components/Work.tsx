@@ -1,88 +1,120 @@
 "use client";
 
 import { useState } from "react";
-import { palette as P } from "@/lib/constants";
-import Reveal from "@/components/ui/Reveal";
-import Glass from "@/components/ui/Glass";
-import SectionHeader from "@/components/ui/SectionHeader";
-import type { Project } from "@/lib/supabase/types";
+import SectionLabel from "@/components/ui/SectionLabel";
+import Timecode from "@/components/ui/Timecode";
+import { thumbnailFor, toEmbedUrl } from "@/lib/embed";
+import type { Video } from "@/lib/supabase/types";
 
-const CATEGORIES = ["All", "Certificates", "Internships"] as const;
+function Still({ video, label }: { video: Video; label: string }) {
+  const [broken, setBroken] = useState(false);
+  const src = thumbnailFor(video.embed);
+  return (
+    <div className="still absolute inset-0 flex items-center justify-center bg-raised">
+      {src && !broken ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={src} alt="" loading="lazy" onError={() => setBroken(true)} className="w-full h-full object-cover" />
+      ) : (
+        <span className="mono text-[11px] text-subtle">{label}</span>
+      )}
+    </div>
+  );
+}
 
-type Props = { projects: Project[] };
+function Player({ video }: { video: Video }) {
+  return (
+    <iframe
+      src={toEmbedUrl(video.embed)!}
+      className="absolute inset-0 w-full h-full z-10"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowFullScreen
+      title={video.title}
+    />
+  );
+}
 
-export default function Work({ projects }: Props) {
-  const [active, setActive] = useState<string>("All");
-  const filtered = active === "All" ? projects : projects.filter((p) => p.category === active);
+export default function Work({ videos }: { videos: Video[] }) {
+  const [playing, setPlaying] = useState<string | null>(null);
+  if (!videos.length) return null;
+  const featured = videos.find((v) => v.featured) ?? videos[0];
+  const rest = videos.filter((v) => v.id !== featured.id);
+  const canPlay = (v: Video) => !!toEmbedUrl(v.embed);
 
   return (
-    <section id="work" className="py-20 sm:py-32 px-5 sm:px-8" style={{ background: P.deep }}>
-      <div className="max-w-6xl mx-auto">
-        <SectionHeader
-          label="Portfolio"
-          title={<>Certificates & <span style={{ color: P.frozen }}>Internships</span></>}
-        />
+    <section id="work" className="pb-[clamp(80px,10vw,140px)] px-[clamp(20px,4vw,56px)] max-w-[1440px] mx-auto">
+      <SectionLabel>03 / DAILIES — SELECTED WORK</SectionLabel>
+      <h2 className="display m-0 mb-12" style={{ fontSize: "clamp(44px, 5.5vw, 80px)" }}>See it in motion</h2>
 
-        {/* Filter pills */}
-        <Reveal delay={0.1}>
-          <div className="flex flex-wrap justify-center gap-2 mt-12 sm:mt-14 mb-12 sm:mb-16">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActive(cat)}
-                className="px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-[10px] sm:text-[11px] uppercase tracking-[0.15em] sm:tracking-[0.2em] font-medium transition-all duration-400"
-                style={{
-                  background: active === cat ? `linear-gradient(135deg, ${P.pacific}, ${P.fresh})` : "transparent",
-                  color: active === cat ? P.deep : P.muted,
-                  border: active === cat ? "none" : `1px solid ${P.border}`,
-                }}
+      <div className="clip relative aspect-video md:aspect-[2.39/1] bg-card border border-line overflow-hidden mb-6">
+        {playing === featured.id ? (
+          <Player video={featured} />
+        ) : (
+          <button
+            type="button"
+            onClick={() => canPlay(featured) && setPlaying(featured.id)}
+            disabled={!canPlay(featured)}
+            className="absolute inset-0 w-full text-left cursor-pointer disabled:cursor-default"
+            aria-label={canPlay(featured) ? `Play ${featured.title}` : `${featured.title} — coming soon`}
+          >
+            <Still video={featured} label="SHOWREEL — STILL COMING SOON" />
+            <div className="absolute inset-0 bg-bg/50" aria-hidden="true" />
+            <div className="absolute left-6 top-5 flex gap-2.5 items-center font-mono text-[12px]">
+              <span className="rec w-2 h-2 rounded-full bg-accent" aria-hidden="true" />
+              <Timecode />
+            </div>
+            <div className="absolute left-6 right-6 bottom-6 flex justify-between items-end gap-4">
+              <div className="min-w-0">
+                <div className="display" style={{ fontSize: "clamp(28px, 4vw, 56px)" }}>{featured.title}</div>
+                <div className="text-muted text-[15px] mt-1.5 line-clamp-2">{featured.description}</div>
+              </div>
+              <span
+                className="w-12 h-12 md:w-[72px] md:h-[72px] rounded-full bg-accent text-on-accent flex items-center justify-center text-lg md:text-[22px] shrink-0"
+                aria-hidden="true"
               >
-                {cat}
-              </button>
-            ))}
-          </div>
-        </Reveal>
+                {canPlay(featured) ? "▶" : "…"}
+              </span>
+            </div>
+          </button>
+        )}
+      </div>
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          {filtered.map((project, i) => (
-            <Reveal key={project.id + active} delay={0.06 * i}>
-              <Glass className="overflow-hidden group cursor-pointer" glow>
-                <div
-                  className="aspect-[16/10] relative"
-                  style={{ background: `linear-gradient(145deg, ${project.accent}10, ${P.bg})` }}
-                >
-                  {project.image_url ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={project.image_url}
-                      alt={project.title}
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                  ) : null}
-                  <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-10">
+      {rest.length > 0 && (
+        <div className="grid gap-6" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(300px, 100%), 1fr))" }}>
+          {rest.map((v, i) => (
+            <article key={v.id} className="clip bg-surface border border-line">
+              <div className="sprockets" aria-hidden="true" />
+              <div className="relative aspect-video overflow-hidden">
+                {playing === v.id ? (
+                  <Player video={v} />
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => canPlay(v) && setPlaying(v.id)}
+                    disabled={!canPlay(v)}
+                    className="absolute inset-0 w-full cursor-pointer disabled:cursor-default"
+                    aria-label={canPlay(v) ? `Play ${v.title}` : `${v.title} — in post`}
+                  >
+                    <Still video={v} label="NO STILL YET" />
                     <span
-                      className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[8px] sm:text-[9px] uppercase tracking-[0.15em] font-medium backdrop-blur-sm"
-                      style={{ background: `${project.accent}25`, color: project.accent, border: `1px solid ${project.accent}40` }}
+                      className={`absolute right-3 top-2.5 font-mono text-[11px] px-2 py-1 ${canPlay(v) ? "bg-accent text-on-accent" : "bg-line text-text"}`}
                     >
-                      {project.category}
+                      {canPlay(v) ? "WATCH" : "IN POST"}
                     </span>
-                  </div>
+                  </button>
+                )}
+              </div>
+              <div className="sprockets" aria-hidden="true" />
+              <div className="p-5">
+                <div className="mono text-[11px] text-accent" style={{ letterSpacing: "0.1em" }}>
+                  CLIP {String(i + 1).padStart(2, "0")}
                 </div>
-                <div className="p-4 sm:p-6">
-                  <h3 className="text-sm sm:text-base font-heading font-bold mb-1.5" style={{ color: P.pale }}>
-                    {project.title}
-                  </h3>
-                  <p className="text-[11px] sm:text-xs" style={{ color: P.muted, lineHeight: 1.8, fontWeight: 300 }}>
-                    {project.description}
-                  </p>
-                </div>
-              </Glass>
-            </Reveal>
+                <h3 className="display text-[26px] my-1.5">{v.title}</h3>
+                <p className="m-0 text-muted text-[14px] leading-[1.55]">{v.description}</p>
+              </div>
+            </article>
           ))}
         </div>
-      </div>
+      )}
     </section>
   );
 }

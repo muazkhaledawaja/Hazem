@@ -44,7 +44,7 @@ export default async function SkillsPage() {
                         style={{ background: color }}
                       />
                       <h3
-                        className="font-heading text-base"
+                        className="display text-base"
                         style={{ color: P.pale, fontWeight: 600 }}
                       >
                         {group.title}
@@ -57,7 +57,7 @@ export default async function SkillsPage() {
                   <div className="flex gap-2 shrink-0">
                     <Link
                       href={`/admin/skills/${group.id}`}
-                      className="px-4 py-2.5 rounded-full text-[10px] uppercase tracking-[0.2em] font-semibold"
+                      className="px-4 py-2.5 text-[10px] uppercase tracking-[0.2em] font-semibold"
                       style={{
                         background: "transparent",
                         color: P.text,

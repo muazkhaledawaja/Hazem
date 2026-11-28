@@ -13,11 +13,10 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="w-full py-3 rounded-full text-[11px] uppercase tracking-[0.2em] font-semibold transition-all duration-300 disabled:opacity-60"
+      className="w-full py-3 text-[11px] uppercase tracking-[0.2em] font-semibold transition-all duration-300 disabled:opacity-60"
       style={{
-        background: `linear-gradient(135deg, ${P.pacific}, ${P.fresh})`,
+        background: P.accent,
         color: P.deep,
-        boxShadow: `0 8px 40px ${P.pacific}20`,
       }}
     >
       {pending ? "Signing in…" : "Sign in"}
@@ -42,7 +41,7 @@ export default function LoginForm() {
           type="email"
           required
           autoComplete="email"
-          className="px-4 py-3 rounded-xl text-sm outline-none"
+          className="cr-input focus:border-accent!"
           style={{
             background: P.field,
             border: `1px solid ${P.border}`,
@@ -62,7 +61,7 @@ export default function LoginForm() {
           type="password"
           required
           autoComplete="current-password"
-          className="px-4 py-3 rounded-xl text-sm outline-none"
+          className="cr-input focus:border-accent!"
           style={{
             background: P.field,
             border: `1px solid ${P.border}`,
@@ -73,7 +72,7 @@ export default function LoginForm() {
 
       {state.error && (
         <p
-          className="text-xs px-3 py-2 rounded-lg"
+          className="text-xs px-3 py-2"
           style={{
             color: P.dangerText,
             background: `${P.danger}14`,

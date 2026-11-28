@@ -25,7 +25,7 @@ export default async function LoginPage() {
           <div className="h-px w-8" style={{ background: P.pacific }} />
         </div>
         <h1
-          className="font-heading text-center mb-8"
+          className="display text-center mb-8"
           style={{
             color: P.pale,
             fontSize: "clamp(1.75rem, 4vw, 2.5rem)",

@@ -67,7 +67,7 @@ export default function PostForm({ action, post, submitLabel = "Save" }: Props) 
         </span>
         {post?.image_url && (
           <div
-            className="rounded-xl overflow-hidden"
+            className=" overflow-hidden"
             style={{
               border: `1px solid ${P.border}`,
               background: P.field,
@@ -83,7 +83,7 @@ export default function PostForm({ action, post, submitLabel = "Save" }: Props) 
           name="image"
           type="file"
           accept="image/*"
-          className="text-xs px-3 py-2 rounded-xl"
+          className="text-xs px-3 py-2"
           style={{ background: P.field, border: `1px solid ${P.border}`, color: P.pale }}
         />
         <Field

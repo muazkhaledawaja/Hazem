@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { palette as P } from "@/lib/constants";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { getPostBySlug } from "@/lib/data";
+import { getContact, getPostBySlug } from "@/lib/data";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -14,19 +14,20 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 export default async function PostPage({ params }: Params) {
-  const post = await getPostBySlug((await params).slug);
+  const [post, contact] = await Promise.all([getPostBySlug((await params).slug), getContact()]);
   if (!post) notFound();
 
   const paragraphs = (post.body ?? "").split(/\n\s*\n/).filter((p) => p.trim());
 
   return (
-    <main style={{ background: P.bg, minHeight: "100vh" }}>
+    <>
       <Navbar />
-      <article className="max-w-3xl mx-auto px-5 sm:px-8 pt-32 pb-20">
+      <main style={{ minHeight: "100vh" }}>
+      <article className="max-w-3xl mx-auto px-5 sm:px-8 pt-16 pb-20">
         <Link href="/#posts" className="text-[10px] uppercase tracking-[0.2em]" style={{ color: P.pacific }}>
           ← Back
         </Link>
-        <h1 className="font-heading text-3xl sm:text-5xl mt-6 mb-4" style={{ color: P.pale }}>
+        <h1 className="display text-3xl sm:text-5xl mt-6 mb-4" style={{ color: P.pale }}>
           {post.title}
         </h1>
         {post.excerpt && (
@@ -36,7 +37,7 @@ export default async function PostPage({ params }: Params) {
         )}
         {post.image_url && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={post.image_url} alt={post.title} className="w-full rounded-2xl mb-10" style={{ border: `1px solid ${P.border}` }} />
+          <img src={post.image_url} alt={post.title} className="w-full mb-10" style={{ border: `1px solid ${P.border}` }} />
         )}
         <div className="flex flex-col gap-5">
           {paragraphs.map((p, i) => (
@@ -51,7 +52,8 @@ export default async function PostPage({ params }: Params) {
           </a>
         )}
       </article>
-      <Footer />
-    </main>
+      </main>
+      <Footer contact={contact} />
+    </>
   );
 }

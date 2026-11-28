@@ -29,7 +29,7 @@ export default async function CvPage() {
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
             {/* PDF icon */}
             <div
-              className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
+              className="w-12 h-12 flex items-center justify-center shrink-0"
               style={{ background: `${P.pacific}12`, border: `1px solid ${P.pacific}25` }}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={P.pacific} strokeWidth="1.5">
@@ -60,7 +60,7 @@ export default async function CvPage() {
                 href={cv.file_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2.5 rounded-full text-[10px] uppercase tracking-[0.2em] font-semibold"
+                className="px-4 py-2.5 text-[10px] uppercase tracking-[0.2em] font-semibold"
                 style={{ background: "transparent", color: P.text, border: `1px solid ${P.border}` }}
               >
                 Preview
@@ -105,7 +105,7 @@ export default async function CvPage() {
               name="cv_file"
               accept="application/pdf"
               required
-              className="px-4 py-3 rounded-xl text-sm outline-none file:mr-4 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-[10px] file:uppercase file:tracking-widest"
+              className="cr-input focus:border-accent! file:mr-4 file:py-1 file:px-3 file: file:border-0 file:text-[10px] file:uppercase file:tracking-widest"
               style={{
                 background: P.field,
                 border: `1px solid ${P.border}`,
